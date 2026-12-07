@@ -49,14 +49,10 @@ jobs:
 
       - name: Report failure Status to Slack channel
         id: report-failure-status-slack
-        # Also run this step in case of failures
-        if: ${{ always() }}
-        uses: ravsamhq/notify-slack-action@v2
+        if: ${{ always() && job.status != 'success' }}
+        uses: slackapi/slack-github-action@v4.1.0
         with:
-          status: ${{ job.status }}
-          token: ${{ github.token }}
-          notification_title: "Update trivy build in {repo} has {status_message}"
-          message_format: "{emoji} *{workflow}* {status_message} in <{repo_url}|{repo}>"
-          notify_when: "failure,cancelled,warnings,skipped"
-        env:
-          SLACK_WEBHOOK_URL: ${{ secrets.INTEGRATION_TEAM_SLC_MONITORING_WEBHOOK }}
+          webhook: ${{ secrets.INTEGRATION_TEAM_SLC_MONITORING_WEBHOOK }}
+          webhook-type: incoming-webhook
+          payload: |
+            text: "Update trivy build in <${{ github.server_url }}/${{ github.repository }}|${{ github.repository }}> has ${{ job.status }}. <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View run>"

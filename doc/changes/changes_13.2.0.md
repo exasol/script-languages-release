@@ -23,7 +23,7 @@ n/a
 
 ## Dependencies
 
-n/a
+ * #1570: Pinned R package RcppEigen
 
 ## Bugfixes
 

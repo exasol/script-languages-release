@@ -33,7 +33,7 @@ jobs:
           persist-credentials: false
           submodules: 'recursive'
       - name: Setup Python & Poetry Environment
-        uses: exasol/python-toolbox/.github/actions/python-environment@v12
+        uses: exasol/python-toolbox/.github/actions/python-environment@v13
         with:
           python-version: "3.11"
           poetry-version: "2.3.0"
@@ -65,11 +65,9 @@ jobs:
     steps:
       - name: Report failure Status to Slack channel
         id: report-failure-status-slack
-        uses: ravsamhq/notify-slack-action@be814b201e233b2dc673608aa46e5447c8ab13f2 # 2.5.0
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
-          status: failure
-          token: ${{ secrets.GITHUB_TOKEN }}
-          notification_title: "Nightly SLC build failed"
-          message_format: "{emoji} *{workflow}* failed in <{repo_url}|{repo}>. See {run_url} for details."
-        env:
-          SLACK_WEBHOOK_URL: ${{ secrets.INTEGRATION_TEAM_SLC_MONITORING_WEBHOOK }}
+          webhook: ${{ secrets.INTEGRATION_TEAM_SLC_MONITORING_WEBHOOK }}
+          webhook-type: incoming-webhook
+          payload: |
+            text: "Nightly SLC build failed in <${{ github.server_url }}/${{ github.repository }}|${{ github.repository }}>. <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View run>"

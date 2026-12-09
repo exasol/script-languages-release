@@ -24,6 +24,7 @@ n/a
 ## Dependencies
 
  * #1570: Pinned R package RcppEigen
+ * #1572: Updated download URL for SWIG
 
 ## Bugfixes
 
